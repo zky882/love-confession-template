@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/social-preview.png" alt="Love Confession Template - Midnight Velvet x Champagne Rose-Gold" width="100%" />
+<img src="assets/hero-banner.jpg" alt="Love Confession Template - Midnight Velvet x Champagne Rose-Gold" width="100%" />
 
 # 💌 Love Confession Template · 暗夜丝绒高定互动表白模板
 
@@ -31,7 +31,7 @@
 ## 🖼️ 四幕体验预览
 
 <div align="center">
-  <img src="assets/preview-stages.png" alt="四幕浪漫交互体验预览" width="100%" />
+  <img src="assets/preview-stages.jpg" alt="四幕浪漫交互体验预览" width="100%" />
 </div>
 
 | 幕次 | 场景名称 | 核心交互与情绪亮点 |

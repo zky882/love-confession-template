@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/social-preview.png" alt="Love Confession Template - Midnight Velvet x Champagne Rose-Gold" width="100%" />
+<img src="assets/hero-banner.jpg" alt="Love Confession Template - Midnight Velvet x Champagne Rose-Gold" width="100%" />
 
 # 💌 Love Confession Template · Luxury 3D Interactive Web Experience
 
@@ -31,7 +31,7 @@ Designed in a signature **Midnight Velvet × Champagne Rose-Gold** aesthetic, th
 ## 🖼️ Four-Act Experience Preview
 
 <div align="center">
-  <img src="assets/preview-stages.png" alt="Four-Act Interactive Preview" width="100%" />
+  <img src="assets/preview-stages.jpg" alt="Four-Act Interactive Preview" width="100%" />
 </div>
 
 | Act | Scene | Experience Highlights |
