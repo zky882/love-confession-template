@@ -1,85 +1,141 @@
-# 💌 爱心表白 · 可个性化互动网页模板
+<div align="center">
 
-<p align="center">
-  <img src="assets/social-preview.png" alt="爱心表白互动网页模板封面：可视化编辑、3D 照片爱心和无需构建" width="100%">
-</p>
+<img src="assets/social-preview.png" alt="Love Confession Template - Midnight Velvet x Champagne Rose-Gold" width="100%" />
 
-<p align="center">
-  <strong>把一段心意，做成可以亲手定制的互动体验。</strong><br>
-  纪念日问答、气泡爱心、情书、照片与视频组成的 3D 粒子爱心。
-</p>
+# 💌 Love Confession Template · 暗夜丝绒高定互动表白模板
 
-<p align="center">
-  <a href="使用说明.md">使用说明</a> ·
-  <a href="手势操作教程.md">手势教程</a> ·
-  <a href="tools.html">可视化编辑器文件</a> ·
-  <a href="README_EN.md">English</a>
-</p>
+**把一份认真准备的心意，谱写成四幕电影级的浪漫互动体验。**
 
-> 喜欢这个点子的话，点一下 **Star** 支持；想做自己的版本，可以 Fork 或使用模板仓库功能。
+纪念日密语请柬 · 磨砂花瓣爱心 · 火漆印情书 · Three.js 3D 粒子玫瑰金星河 · 零代码可视化工作室
 
-## ✨ 你可以做什么
+**[✨ 在线体验 Live Demo](https://zky882.github.io/love-confession-template/)** · **[🚀 3分钟定制](#-3-分钟快速拥有你的专属表白页)** · **[📖 详细使用说明](使用说明.md)** · **[🖐️ 手势操作教程](手势操作教程.md)** · **[🎨 可视化工作室](tools.html)** · **[🤝 参与贡献](CONTRIBUTING.md)** · **[English](README_EN.md)**
 
-- **不写代码改内容**：在编辑器里更换称呼、问题答案、回忆卡片、按钮、表白文字、情书和音乐。
-- **做专属照片墙**：选照片和短视频，生成自己的 3D 爱心场景。
-- **多种互动方式**：鼠标、触屏和可选的摄像头手势。
-- **直接发布网页**：纯静态 HTML、CSS、JavaScript，可用 GitHub Pages 发布，无需 npm 或构建步骤。
-- **本地编辑**：编辑器在浏览器本地读取你选择的媒体，不会把文件上传给本项目。
+</div>
 
-示例素材是提示如何替换的占位卡片和短视频，不包含真实情侣照片。个性化后可以换成自己的故事。
+---
 
-## 🚀 3 分钟开始
+> 🌟 **如果这份浪漫打动了你，欢迎点一颗 Star 支持项目！** 点击仓库右上角绿色的 **Use this template** 即可一键复制到你的仓库，3 分钟零代码部署上线。
 
-### 先体验
+## ✨ 为什么选择这个模板？
 
-推荐 Chrome 或 Edge。在项目目录启动本地服务器：
+大多数表白网页要么过于花哨廉价，要么需要配置复杂的 Node.js / 构建环境。本项目以 **「暗夜丝绒 × 香槟玫瑰金」** 为视觉核心，打造开箱即用的高定级互动体验：
 
-<pre><code>python -m http.server 8000</code></pre>
+- 🥂 **高定视觉审美**：深邃暗夜酒红丝绒底色、香槟玫瑰金流光边框、微粒星尘与磨砂玻璃卡片，手机端与桌面端同样精致。
+- 🎬 **四幕式情绪递进**：从“纪念日密语请柬”解锁，到“花瓣爱心与温柔回应”，再到“火漆印情书与礼花绽放”，最终跃入“3D 粒子玫瑰金星河”。
+- 🎨 **零代码可视化定制**：内置 `tools.html` 本地配置工作室，无需懂 HTML/JS，填好称呼、情话、回忆卡片、照片视频与配乐即可一键导出。
+- 🖐️ **双模式无门槛交互**：支持鼠标拖拽、触屏滑动、可选摄像头手势识别；**即使没有摄像头**，3D 场景左下角也提供「开启信笺 / 切换光影」一键快捷控制。
+- 🔒 **纯静态 & 隐私安全**：零构建、零后端、零数据上传。所有照片、视频和音频均在本地浏览器读取，支持 GitHub Pages / Vercel / Cloudflare Pages 免费托管。
 
-然后打开 <a href="http://localhost:8000/">http://localhost:8000/</a>。本地服务器也能满足摄像头权限要求。直接双击 HTML 可以看部分入口动画，但浏览器可能限制文件读取、3D 资源和摄像头。
+---
 
-### 换成自己的内容
+## 🖼️ 四幕体验预览
 
-1. 打开 <strong>tools.html</strong>，选择项目里的 <strong>index.html</strong>。
-2. 修改称呼、问答、回忆卡片、短句、表白、按钮回应、情书和入口音乐，生成新的 <strong>index.html</strong>，再替换原文件。
-3. 选择照片、视频和 3D 音乐，编辑标题、主题与书信，生成 <strong>custom-tree.json</strong>。
-4. 在 <strong>heart.html</strong> 右上角点 <strong>tree.json</strong> 导入预览。确定素材允许公开后，才把生成文件改名为 <strong>tree.json</strong> 并替换示例配置。
+<div align="center">
+  <img src="assets/preview-stages.png" alt="四幕浪漫交互体验预览" width="100%" />
+</div>
 
-### 发布到 GitHub Pages
+| 幕次 | 场景名称 | 核心交互与情绪亮点 |
+| :---: | :--- | :--- |
+| **第一幕** | **纪念日密语请柬** | 专属称呼开场、自定义纪念日问答解锁与温馨提示，营造私密仪式感 |
+| **第二幕** | **磨砂花瓣爱心** | 呼吸感花瓣爱心、回忆气泡与卡片轮播、自定义磨砂温柔回应浮窗 |
+| **第三幕** | **火漆印情书与礼花** | 点击开启火漆印信笺阅读长情告白，答应瞬间触发全屏玫瑰金星尘礼花 |
+| **第四幕** | **3D 粒子玫瑰金星河** | Three.js 粒子爱心、环绕照片与短视频星轨、支持手势/触屏/快捷栏切换光影与信笺 |
 
-1. 把项目上传到 GitHub 仓库，默认分支使用 <strong>main</strong>。
-2. 打开仓库的 <strong>Settings → Pages</strong>。
-3. 在 <strong>Build and deployment</strong> 里选 <strong>Deploy from a branch</strong>，分支选 <strong>main</strong>，目录选 <strong>/(root)</strong>。
-4. 发布完成后，从 Pages 设置页打开站点，并把预览链接补到仓库 About 和本 README。
+---
 
-更完整的仓库名称、描述、Topics、封面和发布清单见 <a href="GITHUB_RELEASE.md">GitHub 发布清单</a>。
+## 🚀 3 分钟快速拥有你的专属表白页
 
-## 🧩 项目文件
+### 方式一：一键在线部署（推荐，完全零代码）
 
-| 文件 | 用途 |
-| --- | --- |
-| <strong>index.html</strong> | 问答、气泡爱心、表白与入口情书 |
-| <strong>heart.html</strong> | 3D 粒子爱心、照片视频与手势互动 |
-| <strong>tools.html</strong> | 本地可视化个性化编辑器 |
-| <strong>tree.json</strong> | 示例照片、视频、主题与 3D 书信配置 |
-| <strong>assets/demo/</strong> | 可替换的占位卡片和短视频 |
-| <strong>assets/social-preview.png</strong> | README 与仓库分享封面 |
-| <strong>使用说明.md</strong> | 个性化、运行与部署说明 |
-| <strong>手势操作教程.md</strong> | 手势、鼠标操作和故障排查 |
+1. 打开 [仓库主页](https://github.com/zky882/love-confession-template)，点击右上角绿色按钮 **`Use this template`** → **`Create a new repository`**，创建一个属于你的仓库。
+2. 将仓库文件下载到本地，用浏览器打开 `tools.html`（可视化配置工作室）：
+   - 修改 **TA 的称呼 / 你的署名 / 纪念日答案 / 告白宣言 / 情书正文 / 回忆卡片 / 背景音乐**。
+   - 导入你们的 **照片与短视频**，一键导出更新后的 `index.html` 与 `tree.json`。
+3. 将更新后的文件替换并提交回你的 GitHub 仓库。
+4. 进入仓库 **Settings → Pages**，选择 `Deploy from a branch` → `main` 分支 `/ (root)` 目录保存，等待约 1 分钟即可获得专属在线链接发给 TA。
 
-## 🔐 隐私与使用边界
+### 方式二：本地预览体验
 
-- 编辑器只在当前浏览器处理你选的文件，没有后端，也不会把素材发送到项目服务器。
-- 3D 页从 jsDelivr 加载 Three.js 和 MediaPipe，首次使用需要联网。
-- 摄像头手势在浏览器本地运行，需在 HTTPS 或 localhost 下授权摄像头；也可以完全不启用摄像头，用鼠标或触屏操作。
-- 入场答案会写在公开网页源码里，只是互动环节，不能保护隐私内容。
-- 替换示例素材时，只公开自己拥有使用权、并且愿意公开的照片、视频和音乐。公开后的 Pages 网站任何人都能访问。
+推荐在项目根目录启动本地静态服务器，完整体验 3D 照片墙与视频播放：
 
-## 🤝 参与改进
+```bash
+# Python 3
+python -m http.server 8000
 
-发现问题或有新点子？可以开 Issue；也欢迎 Fork 后提交 Pull Request。提交前请看 <a href="CONTRIBUTING.md">贡献指南</a>，不要提交私人素材或大体积文件。
+# 或 Node.js
+npx serve .
+```
 
-## 📄 许可证
+启动后在浏览器访问 `http://localhost:8000/` 即可体验主页面，访问 `http://localhost:8000/tools.html` 打开配置工作室。
 
-本项目使用 MIT 许可证，允许复制、修改和再发布；详情见 <a href="LICENSE">LICENSE</a>。
+> 💡 **提示**：默认仓库中的 `assets/demo/` 为演示占位素材，不含任何真实个人隐私；定制时请替换为你和 TA 的专属回忆。
 
+---
+
+## 📂 项目结构
+
+```text
+love-confession-template/
+├── index.html               # 入口主页面（第一至三幕：请柬、花瓣爱心、火漆印情书）
+├── heart.html               # 3D 粒子爱心星河场景（第四幕：Three.js + 手势 + 快捷控制）
+├── tools.html               # 零代码可视化配置工作室（导出 index.html & tree.json）
+├── tree.json                # 3D 场景标题、光影主题与照片/视频清单配置
+├── assets/
+│   ├── social-preview.png   # 仓库与社交分享封面图（1280×640）
+│   ├── preview-stages.png   # 四幕体验预览图
+│   ├── heart.svg            # 网页 Favicon 图标
+│   └── demo/                # 演示照片与短视频素材
+├── 使用说明.md               # 详细中文定制与部署教程
+├── 手势操作教程.md           # 摄像头手势与快捷按钮交互说明
+├── CONTRIBUTING.md          # 开源贡献指南
+└── LICENSE                  # MIT 开源许可证
+```
+
+---
+
+## ❓ 常见问题（FAQ）
+
+- **手机端能打开吗？**
+  支持。页面已针对主流移动端浏览器（iOS Safari / Android Chrome / 微信内置浏览器）做了响应式排版与触屏适配。
+- **对方电脑或手机没有摄像头怎么办？**
+  完全不影响体验。3D 场景默认支持鼠标拖拽与触屏缩放，并在左下角内置了「开启信笺」「切换光影」快捷按钮，无需摄像头也能体验全部内容。
+- **上传的私人照片会泄露吗？**
+  `tools.html` 全程在你的本地浏览器中运行，不会向任何服务器上传素材。如果你不希望照片被公开搜到，建议将个人部署仓库设为 Private（或使用 Cloudflare Pages / Vercel 私有仓库部署）。
+- **如何更换默认背景音乐？**
+  在 `tools.html` 中直接选择音频文件或修改配置字段即可，更多细节可查看 [使用说明.md](使用说明.md)。
+
+---
+
+## 🗺️ 规划与共建（Roadmap）
+
+欢迎所有开发者与设计师一起把这个表白模板打造成 GitHub 上最受欢迎的浪漫开源项目：
+
+- [x] V2「暗夜丝绒 × 香槟玫瑰金」高定视觉重构
+- [x] 3D 场景无摄像头快捷控制栏（开启信笺 / 切换光影）
+- [x] 零代码可视化配置工作室（`tools.html`）
+- [ ] 更多高定主题皮肤（月光银蓝、落日琥珀、初雪樱粉）
+- [ ] 一键生成纪念日倒计时 / 在一起天数模块
+- [ ] 多语言配置预设（中 / 英 / 日 / 韩）
+
+如果你有新点子、新主题或发现了 Bug，欢迎阅读 [贡献指南 (CONTRIBUTING.md)](CONTRIBUTING.md) 提交 Issue 或 Pull Request！
+
+---
+
+## 📄 开源许可与使用说明
+
+本项目采用 **[MIT License](LICENSE)** 开源协议，你可以放心地：
+
+- ✅ **免费个人使用**：自由定制并用于表白、纪念日、生日、求婚等个人场景。
+- ✅ **二次开发与分发**：自由修改样式、文案、主题，或基于本项目衍生新模板。
+- ✅ **商业用途**：允许在保留原始版权声明与 MIT 许可声明的前提下用于商业定制服务。
+- ⚠️ **使用注意**：请务必保留原项目的版权声明与 `LICENSE` 文件；二次发布时请确保所有替换的照片、视频与音乐均拥有合法使用权，避免侵权或泄露隐私。
+
+---
+
+<div align="center">
+
+**愿每一份认真准备的心意，都能被温柔以待。**
+
+如果这个项目帮到了你，别忘了点亮右上角的 ⭐ **Star**！
+
+</div>
