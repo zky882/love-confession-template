@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="assets/heart.svg">
+<title>高定表白编辑器 · 星河私语</title>
+<meta name="description" content="在本地浏览器中替换照片、视频、音乐与书信，生成可导入 3D 爱心页的配置。">
+<meta name="theme-color" content="#120914">
+<style>
+    :root {
+        --bg-deep: #0f0711;
+        --paper: #fcf9f4;
+        --paper-soft: #f6efe8;
+        --gold: #c69d6b;
+        --gold-light: rgba(198, 157, 107, 0.28);
+        --rose: #b8567b;
+        --rose-soft: #f5dde6;
+        --ink: #332229;
+        --ink-muted: #7b6670;
+        --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+        --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        min-height: 100vh;
+        padding: 44px 16px 72px;
+        font-family: var(--font-sans);
+        color: var(--ink);
+        background:
+            radial-gradient(ellipse 80% 50% at 50% 0%, #241022 0%, #110713 55%, #08040a 100%);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+        position: relative;
+        max-width: 780px;
+        margin: 0 auto;
+        background: linear-gradient(160deg, var(--paper) 0%, var(--paper-soft) 100%);
+        border: 1px solid rgba(216, 181, 130, 0.45);
+        border-radius: 26px;
+        padding: clamp(28px, 5vw, 46px);
+        box-shadow: 0 32px 96px rgba(0, 0, 0, 0.55), 0 0 60px rgba(217, 122, 153, 0.12);
+    }
+
+    .kicker {
+        text-align: center;
+        font-family: 'Didot', 'Palatino Linotype', Georgia, serif;
+        font-size: 11px;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 10px;
+    }
+
+    h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(24px, 4.5vw, 30px);
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-align: center;
+        color: #3f212e;
+        margin-bottom: 12px;
+    }
+
+    .sub {
+        font-size: 13.5px;
+        line-height: 1.85;
+        color: var(--ink-muted);
+        text-align: center;
+        max-width: 560px;
+        margin: 0 auto 30px;
+    }
+
+    .sub code, .hint code {
+        background: rgba(198, 157, 107, 0.14);
+        color: #8c5a2b;
+        padding: 2px 7px;
+        border-radius: 6px;
+        font-size: 12.5px;
+    }
+
+    section {
+        background: rgba(255, 253, 250, 0.84);
+        border: 1px solid var(--gold-light);
+        border-radius: 18px;
+        padding: 22px 24px;
+        margin-bottom: 18px;
+        box-shadow: 0 8px 24px rgba(64, 34, 48, 0.04);
+    }
+
+    h2 {
+        font-family: var(--font-serif);
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: #4b2736;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .badge {
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--rose);
+        background: var(--rose-soft);
+        padding: 2px 11px;
+        border-radius: 999px;
+    }
+
+    input[type="file"] { font-size: 13.5px; max-width: 100%; color: var(--ink-muted); }
+
+    textarea, input[type="text"], select {
+        width: 100%;
+        font-family: var(--font-serif);
+        font-size: 14.5px;
+        color: var(--ink);
+        border: 1px solid rgba(198, 157, 107, 0.34);
+        border-radius: 12px;
+        padding: 11px 14px;
+        outline: none;
+        background: #fffdfb;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    textarea { resize: vertical; line-height: 1.85; }
+
+    textarea:focus, input[type="text"]:focus, select:focus {
+        border-color: var(--rose);
+        box-shadow: 0 0 0 3px rgba(184, 86, 123, 0.12);
+    }
+
+    label.field {
+        display: block;
+        font-size: 13.5px;
+        color: #5e4752;
+        margin-bottom: 14px;
+    }
+
+    label.field input, label.field select, label.field textarea { margin-top: 7px; }
+
+    label.check {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 13.5px;
+        color: #5e4752;
+        cursor: pointer;
+    }
+
+    .clear-btn {
+        margin-left: 6px;
+        font-size: 12px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(198, 157, 107, 0.42);
+        background: transparent;
+        color: #8c5a2b;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .clear-btn:hover { background: rgba(198, 157, 107, 0.14); }
+
+    .thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+    .thumb {
+        position: relative;
+        width: 86px;
+        height: 86px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #f6ebe6;
+        border: 1px solid var(--gold-light);
+        flex: none;
+    }
+
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .thumb .file-card {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        color: var(--rose);
+        text-align: center;
+        padding: 4px;
+        gap: 4px;
+    }
+
+    .thumb .file-card b { font-size: 20px; }
+
+    .thumb .del {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(20, 10, 18, 0.68);
+        color: #fff;
+        font-size: 13px;
+        line-height: 20px;
+        cursor: pointer;
+        padding: 0;
+    }
+
+    .hint { font-size: 12.5px; color: var(--ink-muted); line-height: 1.75; margin-top: 10px; }
+
+    .actions { text-align: center; margin-top: 28px; }
+
+    .primary {
+        font-family: var(--font-serif);
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        color: #fffdf9;
+        cursor: pointer;
+        padding: 14px 48px;
+        border: 1px solid rgba(244, 226, 194, 0.52);
+        border-radius: 999px;
+        background: linear-gradient(135deg, #c97391 0%, #a84d72 52%, #c59b68 100%);
+        box-shadow: 0 12px 30px rgba(168, 77, 114, 0.32);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(168, 77, 114, 0.42); }
+    .primary:active { transform: scale(0.97); }
+
+    #status { margin-top: 16px; font-size: 13.5px; color: var(--rose); min-height: 22px; line-height: 1.75; }
+
+    .secondary {
+        font-family: var(--font-serif);
+        font-size: 14.5px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        color: #fffdf9;
+        cursor: pointer;
+        padding: 11px 30px;
+        border: 1px solid rgba(198, 157, 107, 0.45);
+        border-radius: 999px;
+        background: linear-gradient(135deg, #4b2a3c 0%, #7a425e 100%);
+        box-shadow: 0 8px 22px rgba(75, 42, 60, 0.24);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .secondary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(75, 42, 60, 0.34); }
+    .secondary:active { transform: scale(0.97); }
+    .secondary:disabled { opacity: 0.42; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .inline-action { margin-top: 16px; }
+    .entry-status { margin-top: 10px; font-size: 13px; color: var(--rose); line-height: 1.7; min-height: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="kicker">Atelier de Confession</div>
+    <h1>高定表白模板编辑器</h1>
+    <p class="sub">
+        更换称呼、暗号问答、表白文案、入口音乐与情书，再挑选 3D 星河的照片、视频与配乐。<br>
+        所有处理均在本机浏览器本地完成，不会上传任何私人素材。
+    </p>
+
+    <section>
+        <h2>1. 照片 <span class="badge" id="photoCount">0 张</span><button type="button" class="clear-btn" id="clearPhotos">清空</button></h2>
+        <input type="file" id="photoInput" accept="image/*" multiple>
+        <div class="thumbs" id="photoThumbs"></div>
+        <p class="hint">可多选，排列顺序即为它们在 3D 粒子爱心中的顺序；支持 jpg / png / webp。</p>
+    </section>
+
+    <section>
+        <h2>2. 视频 <span class="badge" id="videoCount">0 段</span><button type="button" class="clear-btn" id="clearVideos">清空</button></h2>
+        <input type="file" id="videoInput" accept="video/mp4,video/webm,video/*" multiple>
+        <div class="thumbs" id="videoThumbs"></div>
+        <p class="hint">建议使用 mp4（H.264）或 webm；生成的自定义文件仅保存在本机。</p>
+    </section>
+
+    <section>
+        <h2>3. 3D 页背景音乐（可选）<button type="button" class="clear-btn" id="clearMusic">清空</button></h2>
+        <input type="file" id="musicInput" accept="audio/*,video/mp4,video/*">
+        <div id="musicInfo" class="hint">此音乐用于 3D 爱心页；入口页音乐请在下方“入口页个性化”区域单独选择。</div>
+    </section>
+
+    <section>
+        <h2>4. 标题与光影主题</h2>
+        <label class="field">页面标题（显示在 3D 星河上方）
+            <input type="text" id="titleInput" value="L'ÉTOILE D'AMOUR">
+        </label>
+        <label class="field">默认光影主题
+            <select id="themeInput">
+                <option value="0">香槟流金（金色星河）</option>
+                <option value="1">月光冰蓝（冰雪星河）</option>
+                <option value="2" selected>丝绒玫瑰金（浪漫粉金）</option>
+            </select>
+        </label>
+        <label class="check">
+            <input type="checkbox" id="gestureSwitch" checked>
+            允许大拇指手势 / 快捷按钮切换光影主题
+        </label>
+    </section>
+
+    <section>
+        <h2>5. 入口页个性化</h2>
+        <label class="field">对方称呼
+            <input type="text" id="receiverInput" value="宝贝" placeholder="例如：小满">
+        </label>
+        <label class="field">你的署名
+            <input type="text" id="senderInput" value="我" placeholder="例如：阿哲">
+        </label>
+        <label class="field">欢迎标题
+            <input type="text" id="quizTitleInput" value="欢迎来到我的世界">
+        </label>
+        <label class="field">入场问题
+            <input type="text" id="quizQuestionInput" value="在开启这封信之前，想先问你一个小问题：">
+        </label>
+        <label class="field">问题提示
+            <input type="text" id="quizHintInput" value="提示：这是只属于我们的特殊数字">
+        </label>
+        <label class="field">飘过的琉璃情话（每行一句）
+            <textarea id="bubblePhrasesInput" rows="6">遇见你，真好
+满眼都是你
+心动只为你
+你是我的偏爱
+想和你看日出
+想陪你去远方
+今天也在想你
+有你就很安心
+谢谢你走进我的世界
+喜欢你，不止今天
+把温柔都留给你
+想和你慢慢变老
+每一天都想见你
+你笑起来真好看
+余生请多指教
+愿每个明天都有你
+星河滚烫，你是理想
+山野千里，你是我藏在微风里的欢喜
+和你在一起就很好
+我会一直珍惜你
+遇见你是最好的事
+想陪你走过四季
+你是我心里的光
+往后的日子一起过
+今天也比昨天更喜欢你
+只想和你分享快乐
+你愿意和我在一起吗
+一想到你就很开心</textarea>
+        </label>
+        <label class="field">正确答案（可填多个，用逗号或换行分隔）
+            <input type="text" id="answersInput" value="520">
+        </label>
+        <label class="field">表白主标题
+            <input type="text" id="proposalInput" value="你愿意和我在一起吗">
+        </label>
+        <label class="field">表白前想展示的回忆卡片（选填，每行一句，最多 3 句）
+            <textarea id="memoryCardsInput" rows="4" placeholder="写只有你们懂的具体小事、欣赏对方的细节或共同的小愿望。留空则不显示回忆按钮。"></textarea>
+        </label>
+        <p class="hint">真实而具体的细节最能打动人心。</p>
+        <label class="field">回忆按钮文字
+            <input type="text" id="memoryButtonLabelInput" value="想先告诉你几件小事">
+        </label>
+        <label class="field">接受按钮文字
+            <input type="text" id="acceptLabelInput" value="我愿意">
+        </label>
+        <label class="field">另一个选择按钮文字
+            <input type="text" id="rejectLabelInput" value="再考虑一下">
+        </label>
+        <label class="field">点击“再考虑一下”后的温柔回应
+            <input type="text" id="rejectMessageInput" value="没关系，慢慢来就好。我喜欢你这件事，本来就做好了认真等你的准备。">
+        </label>
+        <label class="field">惊喜按钮文字
+            <input type="text" id="surpriseLabelInput" value="开启专属星河">
+        </label>
+        <label class="field">入口页情书
+            <textarea id="entryLetterInput" rows="10">当你看到这封信的时候，
+我已经鼓起了这辈子最大的勇气，
+想要认真地告诉你——我真的很喜欢你。
+
+从遇见你开始，
+原本寻常的四季都有了光亮，
+让我平淡的生活，
+多了许多温柔而笃定的期待。
+
+我想陪你看每一次日出，
+我想陪你在晚风里慢慢散步，
+也想在往后每一个平凡的瞬间里，坚定地站在你身旁。
+
+谢谢你愿意走向我，
+让我有机会陪你走过很长很长的时光。
+永远有多远我还不清楚，
+但我愿意用余生，一点一点向你证明。</textarea>
+        </label>
+        <label class="field">入口页背景音乐（可选，与 3D 页音乐分开）
+            <input type="file" id="introMusicInput" accept="audio/*">
+        </label>
+        <div class="hint" id="introMusicInfo">入口页默认静音；选择音频后会嵌入新生成的 index.html。</div>
+        <button type="button" class="clear-btn" id="clearIntroMusic" style="margin: 8px 0 14px 0;">清除入口页音乐</button>
+        <label class="field">选择项目里的 <code>index.html</code>，编辑器会读取当前设置
+            <input type="file" id="entryHtmlInput" accept=".html,.htm,text/html">
+        </label>
+        <div id="entryHtmlStatus" class="hint">选择 index.html 后即可生成个性化入口页。</div>
+        <div class="inline-action">
+            <button type="button" class="secondary" id="generateEntryBtn" disabled>生成个性化入口页</button>
+            <div id="entryStatus" class="entry-status"></div>
+        </div>
+        <p class="hint">会将以上内容写入新的 <code>index.html</code>。发布前请确认暗号答案。</p>
+    </section>
+
+    <section>
+        <h2>6. 3D 爱心书信（OK 手势或点击左下角“开启信笺”触发）</h2>
+        <textarea id="letterInput" rows="9">遇见你之后，平凡的日子也开始闪闪发光。
+
+我想陪你看每一次日出，也想陪你在傍晚散步。
+
+往后的日子，希望能和你一起慢慢走，把每一个普通的日子都过成值得纪念的回忆。
+
+你愿意和我在一起吗？</textarea>
+        <p class="hint">这段文字会在 3D 星河中以打字机效果逐字浮现。</p>
+    </section>
+
+    <div class="actions">
+        <button type="button" class="primary" id="generateBtn">生成 custom-tree.json</button>
+        <div id="status"></div>
+    </div>
+</div>
+
+<script>
+    const state = { photos: [], videos: [], music: null };
+
+    const photoInput = document.getElementById('photoInput');
+    const videoInput = document.getElementById('videoInput');
+    const musicInput = document.getElementById('musicInput');
+    const photoThumbs = document.getElementById('photoThumbs');
+    const videoThumbs = document.getElementById('videoThumbs');
+    const photoCount = document.getElementById('photoCount');
+    const videoCount = document.getElementById('videoCount');
+    const musicInfo = document.getElementById('musicInfo');
+    const statusEl = document.getElementById('status');
+
+    function readAsDataURL(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(reader.error || new Error('读取失败'));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function formatSize(bytes) {
+        if (bytes >= 1024 * 1024) return (bytes / 1024 / 1024).toFixed(1) + ' MB';
+        return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    }
+
+    function refreshCounts() {
+        photoCount.textContent = state.photos.length + ' 张';
+        videoCount.textContent = state.videos.length + ' 段';
+    }
+
+    function renderPhotos() {
+        photoThumbs.innerHTML = '';
+        state.photos.forEach((item, index) => {
+            const box = document.createElement('div');
+            box.className = 'thumb';
+            const img = document.createElement('img');
+            img.src = item.dataUrl;
+            img.alt = item.name;
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'del';
+            del.textContent = '×';
+            del.title = '移除这张照片';
+            del.onclick = () => {
+                state.photos.splice(index, 1);
+                renderPhotos();
+                refreshCounts();
+            };
+            box.appendChild(img);
+            box.appendChild(del);
+            photoThumbs.appendChild(box);
+        });
+    }
+
+    function renderVideos() {
+        videoThumbs.innerHTML = '';
+        state.videos.forEach((item, index) => {
+            const box = document.createElement('div');
+            box.className = 'thumb';
+            const card = document.createElement('div');
+            card.className = 'file-card';
+            const icon = document.createElement('b');
+            icon.textContent = '🎬';
+            const name = document.createElement('span');
+            name.textContent = item.name.length > 10 ? item.name.slice(0, 9) + '…' : item.name;
+            card.appendChild(icon);
+            card.appendChild(name);
+            card.title = item.name + '（' + formatSize(item.size) + '）';
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'del';
+            del.textContent = '×';
+            del.title = '移除这段视频';
+            del.onclick = () => {
+                state.videos.splice(index, 1);
+                renderVideos();
+                refreshCounts();
+            };
+            box.appendChild(card);
+            box.appendChild(del);
+            videoThumbs.appendChild(box);
+        });
+    }
+
+    photoInput.addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        e.target.value = '';
+        for (const file of files) {
+            try {
+                const dataUrl = await readAsDataURL(file);
+                state.photos.push({ name: file.name, size: file.size, dataUrl });
+            } catch (err) {
+                console.warn('照片读取失败:', file.name, err);
+            }
+        }
+        renderPhotos();
+        refreshCounts();
+    });
+
+    videoInput.addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        e.target.value = '';
+        for (const file of files) {
+            try {
+                const dataUrl = await readAsDataURL(file);
+                state.videos.push({ name: file.name, size: file.size, dataUrl });
+            } catch (err) {
+                console.warn('视频读取失败:', file.name, err);
+            }
+        }
+        renderVideos();
+        refreshCounts();
+    });
+
+    musicInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+            const dataUrl = await readAsDataURL(file);
+            state.music = { name: file.name, size: file.size, dataUrl };
+            musicInfo.textContent = '已选择：' + file.name + '（' + formatSize(file.size) + '）';
+        } catch (err) {
+            musicInfo.textContent = '音乐读取失败：' + file.name;
+        }
+    });
+
+    document.getElementById('clearPhotos').onclick = () => { state.photos = []; renderPhotos(); refreshCounts(); };
+    document.getElementById('clearVideos').onclick = () => { state.videos = []; renderVideos(); refreshCounts(); };
+    document.getElementById('clearMusic').onclick = () => { state.music = null; musicInfo.textContent = '未选择音乐'; };
+
+    // ---------- 入口页个性化 ----------
+    const entryHtmlInput = document.getElementById('entryHtmlInput');
+    const entryHtmlStatus = document.getElementById('entryHtmlStatus');
+    const entryStatus = document.getElementById('entryStatus');
+    const generateEntryBtn = document.getElementById('generateEntryBtn');
+    const entryFields = {
+        receiver: document.getElementById('receiverInput'),
+        sender: document.getElementById('senderInput'),
+        quizTitle: document.getElementById('quizTitleInput'),
+        quizQuestion: document.getElementById('quizQuestionInput'),
+        quizHint: document.getElementById('quizHintInput'),
+        bubblePhrases: document.getElementById('bubblePhrasesInput'),
+        proposal: document.getElementById('proposalInput'),
+        memoryCards: document.getElementById('memoryCardsInput'),
+        memoryButtonLabel: document.getElementById('memoryButtonLabelInput'),
+        acceptLabel: document.getElementById('acceptLabelInput'),
+        rejectLabel: document.getElementById('rejectLabelInput'),
+        rejectMessage: document.getElementById('rejectMessageInput'),
+        surpriseLabel: document.getElementById('surpriseLabelInput'),
+        entryLetter: document.getElementById('entryLetterInput')
+    };
+    const answersInput = document.getElementById('answersInput');
+    const introMusicInput = document.getElementById('introMusicInput');
+    const introMusicInfo = document.getElementById('introMusicInfo');
+    let introMusicData = '';
+    let introMusicWasChanged = false;
+    const templateConfigPattern = /(<script type="application\/json" id="template-config">)([\s\S]*?)(<\/script>)/;
+    let entryHtmlText = null;
+    let entryConfig = null;
+
+    function splitAnswers(text) {
+        return text.split(/[,，、;；\n]+/).map(value => value.trim()).filter(Boolean);
+    }
+
+    entryHtmlInput.addEventListener('change', async event => {
+        const file = event.target.files && event.target.files[0];
+        event.target.value = '';
+        if (!file) return;
+        entryStatus.textContent = '';
+        try {
+            const text = await file.text();
+            const match = text.match(templateConfigPattern);
+            if (!match) throw new Error('没有找到模板配置，请选择项目里的 index.html。');
+            const config = JSON.parse(match[2]);
+            entryHtmlText = text;
+            entryConfig = config;
+            if (!introMusicWasChanged) {
+                introMusicData = config.introMusic || '';
+                introMusicInfo.textContent = introMusicData
+                    ? '入口页已有背景音乐；可选择新音频替换，或点清除。'
+                    : '入口页默认静音；可选一首音频添加。';
+            }
+            for (const [key, input] of Object.entries(entryFields)) {
+                input.value = Array.isArray(config[key]) ? config[key].join('\n') : (config[key] ?? '');
+            }
+            answersInput.value = Array.isArray(config.anniversaryAnswers) ? config.anniversaryAnswers.join('，') : '';
+            entryHtmlStatus.textContent = `已读取 ${file.name}，可以直接修改上方内容。`;
+            generateEntryBtn.disabled = false;
+        } catch (error) {
+            entryHtmlText = null;
+            entryConfig = null;
+            generateEntryBtn.disabled = true;
+            entryHtmlStatus.textContent = '读取失败：' + (error && error.message ? error.message : error);
+        }
+    });
+
+    introMusicInput.addEventListener('change', async event => {
+        const file = event.target.files && event.target.files[0];
+        event.target.value = '';
+        if (!file) return;
+        introMusicWasChanged = true;
+        try {
+            introMusicData = await readAsDataURL(file);
+            introMusicInfo.textContent = `已选入口页音乐：${file.name}（${formatSize(file.size)}）`;
+        } catch (error) {
+            introMusicData = '';
+            introMusicInfo.textContent = '音频读取失败：' + (error && error.message ? error.message : error);
+        }
+    });
+
+    document.getElementById('clearIntroMusic').addEventListener('click', () => {
+        introMusicWasChanged = true;
+        introMusicData = '';
+        introMusicInfo.textContent = '入口页音乐已清除。';
+    });
+
+    generateEntryBtn.addEventListener('click', () => {
+        if (!entryHtmlText || !entryConfig) {
+            entryStatus.textContent = '请先选择项目里的 index.html。';
+            return;
+        }
+        const answers = splitAnswers(answersInput.value);
+        if (!answers.length) {
+            entryStatus.textContent = '请至少填写一个正确答案。';
+            return;
+        }
+        const updatedConfig = {
+            ...entryConfig,
+            receiver: entryFields.receiver.value.trim(),
+            sender: entryFields.sender.value.trim(),
+            quizTitle: entryFields.quizTitle.value.trim(),
+            quizQuestion: entryFields.quizQuestion.value.trim(),
+            quizHint: entryFields.quizHint.value.trim(),
+            bubblePhrases: entryFields.bubblePhrases.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean),
+            anniversaryAnswers: answers,
+            proposal: entryFields.proposal.value.trim(),
+            memoryCards: entryFields.memoryCards.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean).slice(0, 3),
+            memoryButtonLabel: entryFields.memoryButtonLabel.value.trim(),
+            acceptLabel: entryFields.acceptLabel.value.trim(),
+            rejectLabel: entryFields.rejectLabel.value.trim(),
+            rejectMessage: entryFields.rejectMessage.value.trim(),
+            surpriseLabel: entryFields.surpriseLabel.value.trim(),
+            entryLetter: entryFields.entryLetter.value,
+            introMusic: introMusicData
+        };
+        const safeJson = JSON.stringify(updatedConfig, null, 4).replace(/</g, '\\u003c');
+        const patched = entryHtmlText.replace(templateConfigPattern, (_, open, _json, close) => `${open}\n${safeJson}\n${close}`);
+        try {
+            const blob = new Blob([patched], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'index.html';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 3000);
+            entryStatus.textContent = `已生成个性化入口页：${answers.join(' / ')}（${formatSize(blob.size)}）。${introMusicData ? '入口音乐已嵌入。' : '入口页无背景音乐。'}用它替换项目里的 index.html 即可。`;
+        } catch (error) {
+            entryStatus.textContent = '生成失败：' + (error && error.message ? error.message : error);
+        }
+    });
+
+    document.getElementById('generateBtn').onclick = () => {
+        const title = document.getElementById('titleInput').value.trim() || "L'ÉTOILE D'AMOUR";
+        const theme = Number(document.getElementById('themeInput').value);
+        const gestureSwitch = document.getElementById('gestureSwitch').checked;
+        const letter = document.getElementById('letterInput').value;
+
+        const exportData = {
+            music: state.music ? state.music.dataUrl : null,
+            letter: letter,
+            photos: state.photos.map(item => item.dataUrl),
+            videos: state.videos.map(item => item.dataUrl),
+            theme: theme,
+            title: title,
+            isGestureSwitchEnabled: gestureSwitch
+        };
+
+        try {
+            const blob = new Blob([JSON.stringify(exportData)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'custom-tree.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+            statusEl.textContent = '已生成 custom-tree.json：' + state.photos.length + ' 张照片、' + state.videos.length + ' 段视频'
+                + (state.music ? '、含 3D 背景音乐' : '、无 3D 背景音乐（入口页音乐另设）')
+                + '，文件约 ' + formatSize(blob.size) + '。在 heart.html 右上角点击 tree.json 导入此文件。';
+        } catch (err) {
+            statusEl.textContent = '生成失败：' + (err && err.message ? err.message : err);
+        }
+    };
+
+    refreshCounts();
+</script>
+</body>
+</html>
